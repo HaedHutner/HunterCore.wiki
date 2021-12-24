@@ -25,7 +25,7 @@ The `HunterDatabaseMigrationEvent` is triggered before the initialization of Hib
 
 It is of utmost importance that each plugin use its own database schema, as migrations are done per-plugin. This is done by using the schema property of the `@Table`, `@JoinTable` and `@CollectionTable ( @Table( schema = "plugin_id" ), etc. )`.
 
-⚠️ Plugin schemas must correspond exactly to the plugin id
+> ⚠️ Plugin schemas must correspond exactly to the plugin id
 
 When migrations begin, HunterCore will start flywaydb's migration process by iterating through each plugin's provided id, using it to construct a classpath directory where the plugin's database migration scripts are meant to be stored, as so: `"classpath:db/migration/{plugin_id}/{db_provider}"`. `db_provider` refers to the database provider ( `h2`, `postgresql`, `mysql`, `oracle`, etc. ), which is determined by HunterCore automatically based on the jdbc connection string provided.
 
