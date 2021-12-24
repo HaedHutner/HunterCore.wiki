@@ -1,7 +1,7 @@
 # Database Migrations
 When working with an SQL database, there are a couple of points one must keep in mind:
 
-A database contains definitions for all the different types of data it contains. These are usually called tables, and they are defined using "Data Definition Language", or DDL. This is a subset of SQL, which includes keywords and actions such as CREATE TABLE, CREATE VIEW, DROP TABLE, DROP VIEW, etc.
+A database contains definitions for all the different types of data it contains. These are usually called tables, and they are defined using "Data Definition Language", or DDL. This is a subset of SQL, which includes keywords and actions such as `CREATE TABLE`, `CREATE VIEW`, `DROP TABLE`, `DROP VIEW`, etc.
 The definitions of tables are rather inflexible. It is not possible to store more data than is otherwise defined. Any new data points ( columns ) must be defined as part of the database schema ( which includes all of the DDL for the database ).
 This presents a problem. When modifying Java code for entities which are meant to be stored in already-existing tables, we must also account for the change in the definition of the Java classes by modifying the database schema. HunterCore utilizes Hibernate for all Hunter Plugins' persistance needs, and part of that is the `hbm2ddl.auto` ability, which reads the state of the database, reads the state of the corresponding java classes, and attempts to generate new DDL based on the differences.
 
