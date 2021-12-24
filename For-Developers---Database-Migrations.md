@@ -18,7 +18,7 @@ The `HunterDatabaseMigrationEvent` is triggered before the initialization of Hib
 
 ```java
     @Listener
-    public void onDatabaseMigration(AtherysDatabaseMigrationEvent event) {
+    public void onDatabaseMigration(HunterDatabaseMigrationEvent event) {
         event.registerForMigration(PLUGIN_ID); // PLUGIN_ID refers to the id of the plugin as defined in the @Plugin annotation of the main plugin class
     }
 ```
@@ -40,7 +40,7 @@ This is what a plugin's database migration directory layout should look like:
 >         * {db_provider_2}
 >           * `V1__Migration_Schema_Provider_2.sql`
 
-Currently, the only officially supported databases are h2 and postgresql. These are the only ones one may expect to find migrations for in A'therys plugins.
+Currently, the only officially supported databases are h2 and postgresql. These are the only ones one may expect to find migrations for in Hunter plugins.
 
 ## Script Naming
 FlywayDB is very precise with the way migration scripts are named. The full documentation for this can be found here: https://flywaydb.org/documentation/concepts/migrations.html.
@@ -58,7 +58,7 @@ So what goes into a migration script? Well, any DDL really. When a new column is
 
 Here is an example from the HunterRPG plugin:
 
-> resources/db/migration/atherysrpg/h2/V2.0.0__Create_RPG_Tables.sql
+> resources/db/migration/hunterrpg/h2/V2.0.0__Create_RPG_Tables.sql
 
 ```sql
 -- Note the creation of the plugin schema before creating the remaining objects
