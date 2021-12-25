@@ -1,4 +1,4 @@
-* Home
+* [Home](https://github.com/HaedHutner/HunterCore/wiki)
 * Modules
   * Chat Module
   * Scripting Module
