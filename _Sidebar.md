@@ -5,3 +5,5 @@
   * Skills Module
   * Parties Module
 * For Developers
+  * Database Migrations
+  * Command API
