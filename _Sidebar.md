@@ -1,9 +1,9 @@
 * [Home](https://github.com/HaedHutner/HunterCore/wiki)
 * Modules
-  * Chat Module
-  * Scripting Module
-  * Skills Module
-  * Parties Module
+  * [Chat Module](https://github.com/HaedHutner/HunterCore/wiki/Chat-Module)
+  * [Scripting Module](https://github.com/HaedHutner/HunterCore/wiki/Scripts-Module)
+  * [Skills Module](https://github.com/HaedHutner/HunterCore/wiki/Skills-Module)
+  * [Parties Module](https://github.com/HaedHutner/HunterCore/wiki/Parties-Module)
 * For Developers
-  * Database Migrations
-  * Command API
+  * [Database Migrations](https://github.com/HaedHutner/HunterCore/wiki/For-Developers---Database-Migrations)
+  * [Command API](https://github.com/HaedHutner/HunterCore/wiki/For-Developers-Command-API)
