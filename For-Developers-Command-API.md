@@ -1,12 +1,12 @@
-# The AtherysCore Command API
+# The HunterCore Command API
 
-AtherysCore includes within it a relatively simple to use annotation-based Command API. It is a simple abstraction above the normal Sponge high-level command API, and uses the provided `CommandSpec` class. In fact, what it actually does is simply construct a `CommandSpec` object based on the information provided from the annotations described within this wiki entry.
+HunterCore includes within it a relatively simple to use annotation-based Command API. It is a simple abstraction above the normal Sponge high-level command API, and uses the provided `CommandSpec` class. In fact, what it actually does is simply construct a `CommandSpec` object based on the information provided from the annotations described within this wiki entry.
 
 The goal of the Command API is to _reduce_ boilerplate and create more easily maintainable commands.
 
 ## The `CommandService`
 
-The `CommandService` class is the basis for AtherysCore's annotated command system. It has 2 public methods, `CommandService#register(CommandExecutor,Object)` and `CommandService#buildCommandSpec(CommandExecutor)`.
+The `CommandService` class is the basis for HunterCore's annotated command system. It has 2 public methods, `CommandService#register(CommandExecutor,Object)` and `CommandService#buildCommandSpec(CommandExecutor)`.
 
 The `buildCommandSpec` method is useful if a plugin wishes to do it's own, independent command registration.
 
@@ -31,7 +31,8 @@ However, if the command has to be called with parameters, then it must extend th
 
 `@Aliases` describes the identifier for the command. This is what will be registered with Sponge, and what the user will have to use in order to call the command. The annotation accepts multiple inputs, as a single command may have multiple aliases.
 
-This is also the only annotation which is mandatory when using annotated command. If your command class does not have this annotation, the AtherysCore `CommandService` ( which you must call in order to register your command ) _will_ throw an exception and fail to register your command.
+This is also the only annotation which is mandatory when using annotated command. If your command class does not have this annotation, the HunterCore
+ `CommandService` ( which you must call in order to register your command ) _will_ throw an exception and fail to register your command.
 
 **Example**: `@Aliases({"command", "cmd"})` When registered, this command can be called either using `/command`, or `/cmd`
 
