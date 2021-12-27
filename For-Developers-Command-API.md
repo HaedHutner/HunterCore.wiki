@@ -44,9 +44,9 @@ This annotation is used to provide a simple, human-readable description for the 
 
 This annotation is used to lock the command behind a required permission. If a user does **not** have the required permission, then they will not be able to call the command in question. This is also an optional annotation, and if one is not provided, the command will be available to be called by anyone.
 
-## `@Children` ( Optional )
+## `ParentCommand` interface ( Optional )
 
-`@Children` tells the `CommandService` that this command is a "parent" of other sub-commands. The provided list of classes will be checked if they too are acceptable annotated commands, and if so, will be registered as sub-commands.
+`ParentCommand` tells the `CommandService` that this command is a "parent" of other sub-commands. The provided list of commands will be checked if they too are acceptable annotated commands, and if so, will be registered as sub-commands.
 
 Sub-commands cannot be called by themselves. They must always be prepended with a call to the parent command. For example, if the parent command has an alias of `parent`, and the child command is registered with an alias `child`, then the child command is to be called with `/parent child`.
 
@@ -57,12 +57,16 @@ Child commands will be registered automatically with the parent command. This me
 /* === ParentCommand.java === */
 
 @Aliases({"parent"})
-@Children({ChildCommand.class})
-class ParentCommand implements CommandExecutor {
+class ParentCommand implements ParentCommand{
     @Override
     @Nonnull
     public CommandResult execute(@Nonnull CommandSource src, @Nonnull CommandContext args) throws CommandException {
         // ...
+    }
+
+    @Override
+    public Set<CommandExecutor> getChildren() {
+        return Sets.newHashSet(new ChildCommand());
     }
 }
 ```
@@ -94,7 +98,7 @@ class ChildCommand implements ParameterizedCommand {
 ```java
 /* === Somewhere in the plugin main class... === */
         try {
-            CommandService.getInstance().register(new ParentCommand(), this);
+            new CommandService().register(new ParentCommand(), this);
         } catch (CommandService.AnnotatedCommandException e) {
             e.printStackTrace();
         }
