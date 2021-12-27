@@ -3,17 +3,17 @@ A module to introduce basic skill-casting abilities for players
 
 ## Commands
 
-### Base Commands
+# Skills (`/skill`)
 
-| Aliases       | Permission                  | Description                                                     |
-|---------------|-----------------------------|-----------------------------------------------------------------|
-| `/skill`      | `hunterskills.skill.base`  | Does nothing                                                    |
-| `/skill cast` | `hunterskills.skill.cast`  | Casts a given skill. You must have permission to use the skill. |
-| `/effect`     | `hunterskills.effect.base` | Does nothing                                                    |
+|Command|Permission|Description|
+|-|-|-|
+|`/skill cast <skill-name> [arguments...]`|`atherysskills.skill.cast`|Casts a skill with the provided name, if any exists. The optional arguments may or may not be used, this depends on the implementation of the skill.|
 
-### Admin Commands
+# Effects (`/effect`)
 
-| Aliases                               | Permission                    | Description                           |
-|---------------------------------------|-------------------------------|---------------------------------------|
-| `/effect apply <player> <effect-id>`  | `hunterskills.effect.apply`  | Applies an effect to another player   |
-| `/effect remove <player> <effect-id>` | `hunterskills.effect.remove` | Removes an effect from another player |
+The effects command is intended for use primarily for debugging. Effects can be used by skills to accomplish many different goals, and are regarded as a part of a skill's implementation rather than a standalone gameplay element. Nevertheless, here are the commands:
+
+|Command|Permission|Description|
+|-|-|-|
+|`/effect apply <player> <effect-id>`|`atherysskills.effect.apply`|Applies an effect to a player, if any with the provided id exists|
+|`/effect remove <player> <effect-id>`|`atherysskills.effect.remove`|Removes an effect from a player, if the player has an effect on them with the provided id|
