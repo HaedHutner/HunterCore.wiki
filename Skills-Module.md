@@ -7,7 +7,7 @@ A module to introduce basic skill-casting abilities for players
 
 |Command|Permission|Description|
 |-|-|-|
-|`/skill cast <skill-name> [arguments...]`|`atherysskills.skill.cast`|Casts a skill with the provided name, if any exists. The optional arguments may or may not be used, this depends on the implementation of the skill.|
+|`/skill cast <skill-name> [arguments...]`|`hunterskills.skill.cast`|Casts a skill with the provided name, if any exists. The optional arguments may or may not be used, this depends on the implementation of the skill.|
 
 # Effects (`/effect`)
 
@@ -15,5 +15,5 @@ The effects command is intended for use primarily for debugging. Effects can be 
 
 |Command|Permission|Description|
 |-|-|-|
-|`/effect apply <player> <effect-id>`|`atherysskills.effect.apply`|Applies an effect to a player, if any with the provided id exists|
-|`/effect remove <player> <effect-id>`|`atherysskills.effect.remove`|Removes an effect from a player, if the player has an effect on them with the provided id|
+|`/effect apply <player> <effect-id>`|`hunterskills.effect.apply`|Applies an effect to a player, if any with the provided id exists|
+|`/effect remove <player> <effect-id>`|`hunterskills.effect.remove`|Removes an effect from a player, if the player has an effect on them with the provided id|
