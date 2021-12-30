@@ -7,3 +7,4 @@
 * For Developers
   * [Database Migrations](https://github.com/HaedHutner/HunterCore/wiki/For-Developers---Database-Migrations)
   * [Command API](https://github.com/HaedHutner/HunterCore/wiki/For-Developers-Command-API)
+  * [Creating Skills](https://github.com/HaedHutner/HunterCore/wiki/For-Developers---Creating-Skills)
